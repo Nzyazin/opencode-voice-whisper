@@ -1,7 +1,7 @@
 @echo off
-REM Standalone voice recorder - открывает ВИДИМОЕ окно с процессом.
-REM Можно запускать отдельно от opencode, повесить на хоткей и т.д.
-REM Результат копируется в буфер обмена, дальше жми Ctrl+V куда угодно.
+REM Standalone voice recorder - opens a VISIBLE window with the process log.
+REM Can be run independently of opencode, bound to a hotkey, etc.
+REM Result is copied to the clipboard, then paste via Ctrl+V anywhere.
 
 title Voice input (Whisper)
 mode con: cols=80 lines=12
@@ -9,21 +9,21 @@ color 0A
 chcp 65001 > nul
 
 echo ============================================================
-echo   ГОЛОСОВОЙ ВВОД (Whisper)
+echo   VOICE INPUT (Whisper)
 echo ============================================================
 echo.
-echo  Говори сразу после сигнала. Помолчи 1.5 сек - конец записи.
-echo  Макс - 30 сек.
+echo  Speak right after the beep. Stay silent for 1.5 sec to stop.
+echo  Max - 30 sec.
 echo.
 echo ------------------------------------------------------------
 
 set "PYTHONIOENCODING=utf-8"
 set "PYTHONUTF8=1"
-python "%USERPROFILE%\.config\opencode\voice\voice.py" %*
+py -3.10 "%USERPROFILE%\.config\opencode\voice\voice.py" %*
 
 echo.
 echo ------------------------------------------------------------
-echo  Текст распознан и скопирован в буфер обмена.
-echo  Жми Ctrl+V чтобы вставить (в opencode, в браузер, куда угодно).
+echo  Text recognized and copied to clipboard.
+echo  Press Ctrl+V to paste (into opencode, browser, anywhere).
 echo ------------------------------------------------------------
 pause

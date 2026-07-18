@@ -1,16 +1,16 @@
 @echo off
-REM Wrapper for voice.py - вызывается плагином opencode-voice-whisper
-REM Запускает локальный Whisper (GPU CUDA, если есть) на запись + распознавание
+REM Wrapper for voice.py - invoked by the opencode-voice-whisper plugin
+REM Runs local Whisper (GPU CUDA, if available) for recording + transcription
 
-REM UTF-8 для корректной кириллицы в stdout (критично под Windows)
+REM UTF-8 for correct Cyrillic in stdout (critical on Windows)
 chcp 65001 > nul
 
-REM Whisper сам настраивает PATH для CUDA DLLs через importlib в voice.py,
-REM но мы также прокинем переменные для стабильности.
+REM Whisper configures PATH for CUDA DLLs itself via importlib in voice.py,
+REM but we also expose the variables for stability.
 set "PYTHONIOENCODING=utf-8"
 set "PYTHONUTF8=1"
 
-set "PYTHON=python"
+set "PYTHON=py -3.10"
 set "SCRIPT=%USERPROFILE%\.config\opencode\voice\voice.py"
 
 if not exist "%SCRIPT%" (
